@@ -114,6 +114,8 @@ Link: <https://example.com/le-golf.md>; rel="alternate"; type="text/markdown"
 | `pageTitle` | Xeo title | Page title for `<title>` tag |
 | `htmlLang` | Content language | Language code for `<html lang="...">` |
 
+Both come from the element's Xeo. Until the element has an **active Xeo with a title** (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool), `pageTitle` is not injected, so a layout printing `$pageTitle ?? ''` renders an empty `<title>`, and no meta tag nor JSON-LD is emitted either. The handler and the view have nothing to do for it: it is contributor data.
+
 ## JSON-LD
 
 JSON-LD data is built via `JsonLdBuilderInterface` from dcore and optionally transformed by a callback:

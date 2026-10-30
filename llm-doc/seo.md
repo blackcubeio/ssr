@@ -25,7 +25,7 @@ Implements the three yii-view-renderer injection interfaces: `MetaTagsInjectionI
 
 ### `getLayoutParameters()` (`:136-149`)
 
-`pageTitle` = Xeo title, `htmlLang` = `$xeo->language`, each when not null.
+`pageTitle` = Xeo title, `htmlLang` = `$xeo->language`, each when not null. A layout that prints `$pageTitle` in `<title>` therefore stays empty, and no meta tag nor JSON-LD is emitted, until the element has an active Xeo with a title (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool); the handler and the view have nothing to do for it.
 
 ### JSON-LD (`:195-227`)
 

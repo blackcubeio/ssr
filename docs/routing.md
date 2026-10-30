@@ -115,7 +115,7 @@ Generates `/sitemap.xml`. For each Content and Tag, checks that the Slug has an 
 
 ### `RobotsHandler`
 
-Generates `/robots.txt`. Reads the `GlobalXeo` of kind `"Robots"` for the current host.
+Generates `/robots.txt`. Reads the `GlobalXeo` of kind `"Robots"` for the current host. **Returns 404 while the host has no active one** (`RobotsService::generate()` returns `null`): on a fresh application `/robots.txt`, `/llms.txt` and `/llms-full.txt` all answer 404 until their data exists, which is the expected state, not a routing failure. `/sitemap.xml` answers 200 from the first request, with no `<url>` until a slug has an active `Sitemap`.
 
 ### `LlmHandler`
 
@@ -165,6 +165,8 @@ Route registry that maps route names to handler classes. Merges attribute-scanne
 ### Attribute scanning
 
 When `scanAttributes` is `true`, the registry scans all PHP files in `scanAliases` directories for `#[RoutingHandler]` attributes on classes and public methods. Results are cached with `FileDependency`.
+
+The dependency covers the files present at scan time. With the yiisoft default `ArrayCache` the scan runs on every request, so a new handler file is routable, and listed in the dboard Type form, as soon as it is written. With a persistent cache (Redis, file) a handler file **added** later is not seen until the registry cache entry is cleared; an edited file is.
 
 ### Config handlers
 
