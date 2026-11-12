@@ -12,8 +12,8 @@ namespace Blackcube\Ssr;
 
 use Blackcube\Dcore\Entities\Content;
 use Blackcube\Dcore\Entities\Tag;
+use Blackcube\Dcore\Interfaces\SsrRouteProviderInterface;
 use Blackcube\Dcore\Services\HandlerDescriptorFactory;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\Services\XeoInjection;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -40,7 +40,7 @@ class YiiThrowableResponseFactory implements ThrowableResponseFactoryInterface
 
     public function __construct(
         private readonly Injector $injector,
-        private readonly RouteProviderInterface $handlerRegistry,
+        private readonly SsrRouteProviderInterface $routeProvider,
         private readonly HandlerDescriptorFactory $handlerDescriptorFactory,
         private readonly LocaleProvider $localeProvider,
         private readonly ThrowableResponseFactoryInterface $defaultFactory,
@@ -55,7 +55,7 @@ class YiiThrowableResponseFactory implements ThrowableResponseFactoryInterface
         $statusCode = $this->extractStatusCode($throwable);
         $response = null;
         try {
-            $handlerInfo = $this->handlerRegistry->getErrorHandlerInfo($statusCode);
+            $handlerInfo = $this->routeProvider->getErrorHandlerInfo($statusCode);
             $descriptor = $handlerInfo === null ? null : $this->handlerDescriptorFactory->fromError(
                 $handlerInfo['route'],
                 $this->localeProvider->get()->asString(),

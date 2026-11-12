@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 namespace Blackcube\Ssr\Tests\Unit;
 
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Dcore\Interfaces\SsrRouteProviderInterface;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\Tests\Support\Stub\Handlers\ErrorHandler;
 use Blackcube\Ssr\Tests\Support\Stub\Handlers\Laravel\PageHandler as LaravelPageHandler;
 use Blackcube\Ssr\Tests\Support\Stub\Handlers\PageHandler;
@@ -22,15 +22,22 @@ use Yiisoft\Aliases\Aliases;
 use Yiisoft\Cache\ArrayCache;
 use Yiisoft\Cache\Cache;
 
-class HandlerRegistryCest
+/**
+ * Tests of SsrRouteProvider: handlers and error handlers declared by config and by attributes.
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+class SsrRouteProviderCest
 {
     private function createRegistry(
         array $configHandlers = [],
         array $configErrorHandlers = [],
         bool $scanAttributes = false,
         array $scanAliases = [],
-    ): HandlerRegistry {
-        return new HandlerRegistry(
+    ): SsrRouteProvider {
+        return new SsrRouteProvider(
             new Aliases(),
             new Cache(new ArrayCache()),
             scanAttributes: $scanAttributes,
@@ -40,10 +47,10 @@ class HandlerRegistryCest
         );
     }
 
-    public function testImplementsRouteProviderInterface(UnitTester $I): void
+    public function testImplementsSsrRouteProviderInterface(UnitTester $I): void
     {
         $registry = $this->createRegistry();
-        $I->assertInstanceOf(RouteProviderInterface::class, $registry);
+        $I->assertInstanceOf(SsrRouteProviderInterface::class, $registry);
     }
 
     public function testDefaultsWithoutConfig(UnitTester $I): void

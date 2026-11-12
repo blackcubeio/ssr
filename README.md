@@ -50,7 +50,7 @@ final class PageHandler implements RequestHandlerInterface
 ## Documentation
 
 - [Installation](docs/installation.md) — requirements, configuration, DI wiring
-- [Routing](docs/routing.md) — middleware, handler registry, attributes, dispatch modes
+- [Routing](docs/routing.md) — middleware, route provider, attributes, dispatch modes
 - [SEO](docs/seo.md) — Xeo injection, meta tags, Open Graph, Twitter Cards, JSON-LD
 - [Errors](docs/errors.md) — Yii fallback handler, throwable factory, error handler registration
 - [Locale](docs/locale.md) — YiiLocaleManager (set/get/applyLocale, session-backed, supported via Language)

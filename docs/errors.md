@@ -13,7 +13,7 @@ YiiFallbackHandler::class => [
 ],
 ```
 
-The handler looks up the error handler via `HandlerRegistry::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptor::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
+The handler looks up the error handler via `SsrRouteProvider::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptor::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
 
 Fallback handlers **never** set the locale (only valid content/tag resolutions do, via [`YiiLocaleManager`](locale.md)). The error element returned by `fromError()` uses the current locale already posted upstream.
 
@@ -41,7 +41,7 @@ The exception code is used as the HTTP status code when it falls within the 400-
 ### Dispatch chain
 
 1. Resolve status code from the throwable
-2. Look up a CMS error handler via `HandlerRegistry::getErrorHandlerInfo($statusCode)`
+2. Look up a CMS error handler via `SsrRouteProvider::getErrorHandlerInfo($statusCode)`
 3. If found, dispatch to the CMS handler with `Throwable` injected alongside CMS data
 4. If not found or dispatch fails, fall back to Yii's default factory
 

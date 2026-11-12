@@ -158,13 +158,13 @@ The rendered markdown:
 
 Redirects with `Slug::getHttpCode()` to the URL built from `Slug::getLink()` (host templated from the request); `Slug::getTargetUrl()` only flags the slug as a redirect.
 
-## HandlerRegistry
+## SsrRouteProvider
 
-Route registry that maps route names to handler classes. Merges attribute-scanned handlers with config-based handlers. Config takes precedence over attributes.
+Route provider that maps route names to handler classes. Merges attribute-scanned handlers with config-based handlers. Config takes precedence over attributes.
 
 ### Attribute scanning
 
-When `scanAttributes` is `true`, the registry scans all PHP files in `scanAliases` directories for `#[RoutingHandler]` attributes on classes and public methods. Results are cached with `FileDependency`.
+When `scanAttributes` is `true`, the provider scans all PHP files in `scanAliases` directories for `#[RoutingHandler]` attributes on classes and public methods. Results are cached with `FileDependency`.
 
 ### Config handlers
 
