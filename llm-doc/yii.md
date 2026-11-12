@@ -14,13 +14,13 @@ The URL path is never parsed: the locale comes from the resolved Content / Tag (
 
 ## `YiiFallbackHandler` (`src/YiiFallbackHandler.php`)
 
-`RequestHandlerInterface` meant to replace the router's not-found handler. Constructor: `Injector`, `RouteProviderInterface`, `HandlerDescriptorFactory`, `LocaleProvider`, `RequestHandlerInterface $defaultHandler`, optional `WebViewRenderer` (`:36-43`).
+`RequestHandlerInterface` meant to replace the router's not-found handler. Constructor: `Injector`, `SsrRouteProviderInterface`, `HandlerDescriptorFactory`, `LocaleProvider`, `RequestHandlerInterface $defaultHandler`, optional `WebViewRenderer` (`:36-43`).
 
-`handle()` (`:45-79`): `handlerRegistry->getErrorHandlerInfo(404)` → `handlerDescriptorFactory->fromError($route, $localeProvider->get()->asString())`; no handler or no descriptor → `$defaultHandler->handle($request)`. Otherwise the first `Content` / `Tag` of the descriptor data feeds `new XeoInjection($element, $request)` added to the renderer (`:62-64`), params = data + request (+ `WebViewRenderer::class` / `'viewRenderer'`), own `dispatch()` with the three modes (`:81-107`), and the response gets `withStatus(404)` (`:75`).
+`handle()` (`:45-79`): `routeProvider->getErrorHandlerInfo(404)` → `handlerDescriptorFactory->fromError($route, $localeProvider->get()->asString())`; no handler or no descriptor → `$defaultHandler->handle($request)`. Otherwise the first `Content` / `Tag` of the descriptor data feeds `new XeoInjection($element, $request)` added to the renderer (`:62-64`), params = data + request (+ `WebViewRenderer::class` / `'viewRenderer'`), own `dispatch()` with the three modes (`:81-107`), and the response gets `withStatus(404)` (`:75`).
 
 ## `YiiThrowableResponseFactory` (`src/YiiThrowableResponseFactory.php`)
 
-`ThrowableResponseFactoryInterface` decorating the yiisoft/error-handler default one. Constructor: `Injector`, `RouteProviderInterface`, `HandlerDescriptorFactory`, `LocaleProvider`, `ThrowableResponseFactoryInterface $defaultFactory`, optional `WebViewRenderer`, optional `LoggerInterface` (`NullLogger` by default) (`:41-51`).
+`ThrowableResponseFactoryInterface` decorating the yiisoft/error-handler default one. Constructor: `Injector`, `SsrRouteProviderInterface`, `HandlerDescriptorFactory`, `LocaleProvider`, `ThrowableResponseFactoryInterface $defaultFactory`, optional `WebViewRenderer`, optional `LoggerInterface` (`NullLogger` by default) (`:41-51`).
 
 `create(Throwable, request)` (`:53-96`): status = the throwable code when it is an int in `400..599`, else `500` (`:98-106`); `getErrorHandlerInfo($statusCode)` → `fromError($route, locale asString())`; the CMS handler receives the data, the request, `Throwable::class` and `'exception'` (`:75-80`), plus the renderer carrying a `XeoInjection` of the error element; response `withStatus($statusCode)`. Any exception thrown while building the CMS page is logged (`error`, with `exception` and `original`) and the default factory answers (`:88-95`). Same when no handler matches.
 

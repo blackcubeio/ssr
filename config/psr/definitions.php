@@ -24,9 +24,8 @@ use Blackcube\Dcore\Services\Xeo\SitemapService;
 use Blackcube\FileProvider\CacheFile;
 use Blackcube\FileProvider\FileProvider;
 use Blackcube\FileProvider\Interfaces\FileProviderInterface;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\PsrSsrRoutingMiddleware;
 use Psr\Container\ContainerInterface;
 use Yiisoft\Cache\ArrayCache;
@@ -53,10 +52,9 @@ return [
     LlmsService::class => autowire(),
     MdService::class => autowire(),
 
-    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+    SsrRouteProviderInterface::class => autowire(SsrRouteProvider::class)
         ->constructorParameter('scanAttributes', true)
         ->constructorParameter('scanAliases', []),
-    SsrRouteProviderInterface::class => \DI\get(RouteProviderInterface::class),
     HandlerDescriptorFactory::class => autowire(),
 
     PsrSsrRoutingMiddleware::class => autowire()

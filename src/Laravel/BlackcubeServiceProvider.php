@@ -23,9 +23,8 @@ use Blackcube\FileProvider\CacheFile;
 use Blackcube\FileProvider\FileProvider;
 use Blackcube\FileProvider\Interfaces\FileProviderInterface;
 use Blackcube\Injector\Injector as BlackcubeInjector;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\LaravelSsrRoutingMiddleware;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Illuminate\Support\ServiceProvider;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -76,12 +75,11 @@ class BlackcubeServiceProvider extends ServiceProvider
 
         $this->app->singleton(JsonLdBuilderInterface::class, JsonLdBuilder::class);
 
-        $this->app->singleton(RouteProviderInterface::class, HandlerRegistry::class);
-        $this->app->alias(RouteProviderInterface::class, SsrRouteProviderInterface::class);
-        $this->app->when(HandlerRegistry::class)->needs('$scanAttributes')->give($ssr['scanAttributes']);
-        $this->app->when(HandlerRegistry::class)->needs('$scanAliases')->give($ssr['scanAliases']);
-        $this->app->when(HandlerRegistry::class)->needs('$configHandlers')->give($ssr['configHandlers']);
-        $this->app->when(HandlerRegistry::class)->needs('$configErrorHandlers')->give($ssr['configErrorHandlers']);
+        $this->app->singleton(SsrRouteProviderInterface::class, SsrRouteProvider::class);
+        $this->app->when(SsrRouteProvider::class)->needs('$scanAttributes')->give($ssr['scanAttributes']);
+        $this->app->when(SsrRouteProvider::class)->needs('$scanAliases')->give($ssr['scanAliases']);
+        $this->app->when(SsrRouteProvider::class)->needs('$configHandlers')->give($ssr['configHandlers']);
+        $this->app->when(SsrRouteProvider::class)->needs('$configErrorHandlers')->give($ssr['configErrorHandlers']);
         $this->app->singleton(HandlerDescriptorFactory::class);
 
         $this->app->singleton(FileProvider::class);

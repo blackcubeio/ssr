@@ -14,8 +14,8 @@ use Blackcube\Dcore\Entities\Content;
 use Blackcube\Dcore\Entities\Slug;
 use Blackcube\Dcore\Entities\Tag;
 use Blackcube\Dcore\Helpers\Element;
+use Blackcube\Dcore\Interfaces\SsrRouteProviderInterface;
 use Blackcube\Ssr\Attributes\RoutingHandler;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use PhpToken;
 use Psr\Http\Server\RequestHandlerInterface;
 use ReflectionClass;
@@ -29,7 +29,7 @@ use Yiisoft\Cache\Dependency\AnyDependency;
 use Yiisoft\Cache\Dependency\FileDependency;
 
 /**
- * Registry for SSR route handlers.
+ * Provider of the SSR route handlers.
  * Scans for #[RoutingHandler] attributes and merges with config.
  * Pre-analyzes handler signatures: mode (construct/invoke/method) and expected CMS types.
  *
@@ -37,7 +37,7 @@ use Yiisoft\Cache\Dependency\FileDependency;
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
-class HandlerRegistry implements RouteProviderInterface
+class SsrRouteProvider implements SsrRouteProviderInterface
 {
     private const CACHE_KEY = 'ssr.handler.a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0'; // sha1('handler-registry-all')
 

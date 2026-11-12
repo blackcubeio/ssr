@@ -13,9 +13,8 @@ use Blackcube\Dcore\Services\Xeo\LlmsService;
 use Blackcube\Dcore\Services\Xeo\MdService;
 use Blackcube\Dcore\Services\Xeo\RobotsService;
 use Blackcube\Dcore\Services\Xeo\SitemapService;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\YiiLocaleManager;
 use Blackcube\Ssr\YiiSsrRoutingMiddleware;
 use Yiisoft\Definitions\Reference;
@@ -23,8 +22,8 @@ use Yiisoft\Definitions\Reference;
 /** @var array $params */
 
 return [
-    RouteProviderInterface::class => [
-        'class' => HandlerRegistry::class,
+    SsrRouteProviderInterface::class => [
+        'class' => SsrRouteProvider::class,
         '__construct()' => [
             'scanAttributes' => $params['blackcube/ssr']['scanAttributes'] ?? true,
             'scanAliases' => $params['blackcube/ssr']['scanAliases'] ?? [],
@@ -32,7 +31,6 @@ return [
             'configErrorHandlers' => $params['blackcube/ssr']['configErrorHandlers'] ?? [],
         ],
     ],
-    SsrRouteProviderInterface::class => RouteProviderInterface::class,
 
     YiiSsrRoutingMiddleware::class => [
         'class' => YiiSsrRoutingMiddleware::class,

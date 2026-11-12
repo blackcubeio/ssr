@@ -11,7 +11,7 @@ declare(strict_types=1);
 namespace Blackcube\Ssr\Tests\Unit;
 
 use Blackcube\Dcore\Services\HandlerDescriptorFactory;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\Tests\Support\Stub\SimpleRequestHandler;
 use Blackcube\Ssr\Tests\Support\UnitTester;
 use Blackcube\Ssr\YiiFallbackHandler;
@@ -28,7 +28,7 @@ class YiiFallbackHandlerCest
     private function createFallbackHandler(SimpleRequestHandler $defaultHandler): YiiFallbackHandler
     {
         $injector = new Injector();
-        $registry = new HandlerRegistry(
+        $registry = new SsrRouteProvider(
             new Aliases(),
             new Cache(new ArrayCache()),
         );

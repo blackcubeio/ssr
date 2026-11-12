@@ -30,7 +30,7 @@ Request → SsrRoutingMiddleware → findHandler() → HandlerDescriptor → dis
 | `LaravelSsrRoutingMiddleware` | Laravel implementation — Xeo via Symfony request attributes |
 | `Handlers\*` | PSR-15 handlers for special routes (sitemap, robots, llms, md, redirect) |
 | `Handlers\Laravel\*` | Laravel-native handlers for special routes |
-| `HandlerRegistry` | Route registry — attribute scanning + config, handler analysis, caching |
+| `SsrRouteProvider` | Route provider — attribute scanning + config, handler analysis, caching |
 | `XeoInjection` | Yii SEO injection — meta/OG/Twitter tags, canonical link, JSON-LD, layout title |
 | `YiiFallbackHandler` | Yii 404 handler — dispatches to CMS error handler or default |
 | `YiiThrowableResponseFactory` | Yii error factory — resolves status code, dispatches to CMS error handler |
@@ -43,7 +43,7 @@ Request → SsrRoutingMiddleware → findHandler() → HandlerDescriptor → dis
 ## Documentation
 
 - [Installation](installation.md) — requirements, Yii3 setup, Slim setup, Laravel setup
-- [Routing](routing.md) — middleware, handler registry, attributes, dispatch modes
+- [Routing](routing.md) — middleware, route provider, attributes, dispatch modes
 - [SEO](seo.md) — Xeo injection, meta tags, Open Graph, Twitter Cards, JSON-LD
 - [Errors](errors.md) — Yii fallback handler, throwable factory, error handler registration
 - [Locale](locale.md) — YiiLocaleManager (set/get/applyLocale, session-backed, supported locales via Language)

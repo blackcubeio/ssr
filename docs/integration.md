@@ -35,7 +35,7 @@ The package auto-registers via `config-plugin`:
 | Key | File | Content |
 |---|---|---|
 | `params-web` | `config/web/params.php` | scanAttributes, scanAliases, configHandlers, configErrorHandlers |
-| `di-web` | `config/web/di.php` | RouteProviderInterface, SsrRouteProviderInterface, Xeo services, YiiSsrRoutingMiddleware |
+| `di-web` | `config/web/di.php` | SsrRouteProviderInterface, Xeo services, YiiSsrRoutingMiddleware |
 
 `YiiSsrRoutingMiddleware` is bound by `config/web/di.php`; `YiiFallbackHandler`, `YiiThrowableResponseFactory`, and `YiiLocaleManager` are wired by the consumer application (see [Installation — Yii3 setup](installation.md#yii3-setup)).
 
@@ -86,7 +86,7 @@ final class PageHandler implements RequestHandlerInterface
 
 ### Service provider
 
-`Blackcube\Ssr\Laravel\BlackcubeServiceProvider` registers all Blackcube bindings (DB, cache, injector, FileProvider, CacheFile, handler registry, Xeo services, middleware). Configuration via `config/blackcube.php` (publishable).
+`Blackcube\Ssr\Laravel\BlackcubeServiceProvider` registers all Blackcube bindings (DB, cache, injector, FileProvider, CacheFile, route provider, Xeo services, middleware). Configuration via `config/blackcube.php` (publishable).
 
 ### Xeo delivery
 

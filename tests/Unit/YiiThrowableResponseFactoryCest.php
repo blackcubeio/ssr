@@ -11,7 +11,7 @@ declare(strict_types=1);
 namespace Blackcube\Ssr\Tests\Unit;
 
 use Blackcube\Dcore\Services\HandlerDescriptorFactory;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\Tests\Support\Stub\SimpleThrowableResponseFactory;
 use Blackcube\Ssr\Tests\Support\UnitTester;
 use Blackcube\Ssr\YiiThrowableResponseFactory;
@@ -28,7 +28,7 @@ class YiiThrowableResponseFactoryCest
     private function createFactory(): YiiThrowableResponseFactory
     {
         $injector = new Injector();
-        $registry = new HandlerRegistry(
+        $registry = new SsrRouteProvider(
             new Aliases(),
             new Cache(new ArrayCache()),
         );
