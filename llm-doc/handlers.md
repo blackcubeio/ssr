@@ -1,8 +1,8 @@
 # ssr — Handlers
 
-## `HandlerRegistry` (`src/Services/HandlerRegistry.php`)
+## `SsrRouteProvider` (`src/Services/SsrRouteProvider.php`)
 
-Implements `Interfaces\RouteProviderInterface`, which extends dcore `SsrRouteProviderInterface` with `getErrorHandlerInfo(int $statusCode): ?array` (`src/Interfaces/RouteProviderInterface.php:30`). Constructor: `Aliases`, `CacheInterface`, `scanAttributes = true`, `scanAliases = []`, `configHandlers = []`, `configErrorHandlers = []` (`:64-71`).
+Implements dcore `Interfaces\SsrRouteProviderInterface`. Constructor: `Aliases`, `CacheInterface`, `scanAttributes = true`, `scanAliases = []`, `configHandlers = []`, `configErrorHandlers = []` (`:64-71`).
 
 | Method | Returns |
 |---|---|

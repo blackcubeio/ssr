@@ -20,7 +20,7 @@ use Blackcube\Dcore\Services\HandlerDescriptor;
 use Blackcube\Dcore\Services\HandlerDescriptorFactory;
 use Blackcube\Ssr\Handlers;
 use Blackcube\Ssr\LaravelSsrRoutingMiddleware;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\PsrSsrRoutingMiddleware;
 use Blackcube\Ssr\Tests\Support\DatabaseCestTrait;
 use Blackcube\Ssr\Tests\Support\IntegrationTester;
@@ -43,9 +43,9 @@ class FindHandlerCest
 {
     use DatabaseCestTrait;
 
-    private function createRegistry(): HandlerRegistry
+    private function createRegistry(): SsrRouteProvider
     {
-        return new HandlerRegistry(
+        return new SsrRouteProvider(
             new Aliases(),
             new Cache(new ArrayCache()),
             scanAttributes: true,

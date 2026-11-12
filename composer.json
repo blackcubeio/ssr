@@ -37,7 +37,7 @@
     "suggest": {
         "yiisoft/aliases": "Required for YiiSsrRoutingMiddleware (^3.1)",
         "yiisoft/assets": "Required for YiiSsrRoutingMiddleware — JSON-LD asset injection (^5.1)",
-        "yiisoft/cache": "Required for HandlerRegistry caching (^3.2)",
+        "yiisoft/cache": "Required for SsrRouteProvider caching (^3.2)",
         "yiisoft/html": "Required for YiiSsrRoutingMiddleware — XeoInjection HTML tags (^3.12)",
         "yiisoft/i18n": "Required for YiiThrowableResponseFactory, YiiFallbackHandler and YiiLocaleManager — locale-aware error pages (^2.0)",
         "yiisoft/request-provider": "Required for YiiSsrRoutingMiddleware (^1.3)",

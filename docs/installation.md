@@ -30,7 +30,7 @@ The package uses `config-plugin` for automatic Yii3 registration:
 | Config file | Content |
 |---|---|
 | `config/web/params.php` | Package parameters |
-| `config/web/di.php` | RouteProviderInterface, SsrRouteProviderInterface, Xeo services |
+| `config/web/di.php` | SsrRouteProviderInterface, Xeo services |
 
 ### Parameters
 
@@ -127,8 +127,8 @@ $app = [
     // Database (required)
     ConnectionInterface::class => function () { ... },
 
-    // Handler registry — override scanAliases
-    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+    // Route provider — override scanAliases
+    SsrRouteProviderInterface::class => autowire(SsrRouteProvider::class)
         ->constructorParameter('scanAttributes', true)
         ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
 

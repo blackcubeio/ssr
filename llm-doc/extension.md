@@ -25,7 +25,7 @@
 | Resolution order (excluded → special → slug) | `findHandler()` is `protected` but `isExcluded()`, `specialHandler()`, `slugHandler()` are `private` (`src/AbstractSsrRouting.php:125-207`) |
 | Slug lookup | `HostHelper::findByHostname()` + `Slug::query()…->active()->one()` inside `slugHandler()` (`:173-181`) |
 | Redirect condition | `targetUrl` and `httpCode` both set (`:183-185`) |
-| Tracked CMS types and modes | `private const CMS_TYPES` / `ERROR_TYPES`, `private` analysis methods of `HandlerRegistry` (`src/Services/HandlerRegistry.php:47-59`, `:200-296`) |
+| Tracked CMS types and modes | `private const CMS_TYPES` / `ERROR_TYPES`, `private` analysis methods of `SsrRouteProvider` (`src/Services/SsrRouteProvider.php:47-59`, `:200-296`) |
 | Scan cache key and file discovery | `private const CACHE_KEY`, `private getFilesToScan()` / `getClassFromFile()` (`:42`, `:379-434`); one class per file, `.php` only |
 | Meta / link tags set | `private buildMetaTags()`, fixed keys in `getLinkTags()` (`src/Services/XeoInjection.php:63-190`) |
 | Request attribute names | `xeo`, `ogUrl`, `jsonLds`, `mdAlternateUrl`, `locale` hardcoded in the middlewares |
