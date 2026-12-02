@@ -47,7 +47,7 @@ trait DatabaseCestTrait
 
         $className = static::class;
         if (isset(self::$setupDone[$className]) === false) {
-            $this->migrateDown();
+            $this->dropAllTables();
             $this->migrateUp();
             self::$setupDone[$className] = true;
         }
@@ -77,17 +77,13 @@ trait DatabaseCestTrait
         $this->service->setSourceNamespaces([self::NAMESPACE]);
     }
 
-    private function migrateDown(): void
+    private function dropAllTables(): void
     {
-        $applied = array_keys($this->migrator->getHistory());
-        if (empty($applied)) {
-            return;
-        }
-
         $this->db->createCommand('SET FOREIGN_KEY_CHECKS = 0')->execute();
         try {
-            foreach ($applied as $class) {
-                $this->migrator->down($this->service->makeMigration($class));
+            $tables = $this->db->createCommand('SHOW TABLES')->queryColumn();
+            foreach ($tables as $table) {
+                $this->db->createCommand('DROP TABLE IF EXISTS `' . $table . '`')->execute();
             }
         } finally {
             $this->db->createCommand('SET FOREIGN_KEY_CHECKS = 1')->execute();
