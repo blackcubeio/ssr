@@ -39,6 +39,11 @@ class LlmHandler extends AbstractTextHandler
         return 'text/plain; charset=utf-8';
     }
 
+    protected function vary(): ?string
+    {
+        return 'Accept-Language';
+    }
+
     protected function generate(Host $host, ServerRequestInterface $request): ?string
     {
         $uri = $request->getUri();

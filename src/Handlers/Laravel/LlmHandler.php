@@ -40,7 +40,10 @@ class LlmHandler
         if ($content === null) {
             $response = new Response('', 404);
         } else {
-            $response = new Response($content, 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+            $response = new Response($content, 200, [
+                'Content-Type' => 'text/plain; charset=utf-8',
+                'Vary' => 'Accept-Language',
+            ]);
         }
 
         return $response;

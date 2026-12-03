@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-03
+
+### Added
+
+- `llms.txt` and `llms-full.txt` are answered with `Vary: Accept-Language`: their text follows the language of the request, and a cache in front of the site now keeps one copy per language. `Handlers\AbstractTextHandler::vary()` names the request header a text handler depends on, `null` by default.
+
 ## [1.1.0] - 2026-12-02
 
 ## [1.0.1] - 2026-11-12
