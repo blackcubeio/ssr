@@ -52,17 +52,17 @@ Route names are the ones carried by the dcore Types (element route) and by the e
 
 ### PSR-15 (`src/Handlers/`)
 
-`AbstractTextHandler` (`AbstractTextHandler.php`): `ResponseFactoryInterface` + `StreamFactoryInterface` (`:30-33`); `handle()` finds the dcore `Host` with `HostHelper::findByHostname(request host)`, calls `generate(Host, request)`, and answers `200` with the subclass `contentType()` and the text as body, or `404` when the host is unknown or the service returned `null` (`:38-59`).
+`AbstractTextHandler` (`AbstractTextHandler.php`): `ResponseFactoryInterface` + `StreamFactoryInterface` (`:30-33`); `handle()` finds the dcore `Host` with `HostHelper::findByHostname(request host)`, calls `generate(Host, request)`, and answers `200` with the subclass `contentType()` and the text as body, or `404` when the host is unknown or the service returned `null` (`:38-71`). A subclass whose text depends on a request header names it in `vary()` (`null` by default, `:53-56`): the `200` answer then carries `Vary`. The two llms handlers return `Accept-Language`.
 
 | Handler | dcore service call | Content-Type |
 |---|---|---|
 | `RobotsHandler` (`:26`) | `RobotsService::generate($host)` (`:43`) | `text/plain` |
 | `SitemapHandler` (`:26`) | `SitemapService::generate($host, $uri->getHost(), $uri->getScheme())` (`:44`) | `application/xml` |
-| `LlmHandler` (`:27`) | `LlmsService::generate($scheme, $host, $locale)` with `$locale` from the `locale` request attribute, `null` when absent (`:45-46`) | `text/plain; charset=utf-8` |
+| `LlmHandler` (`:27`) | `LlmsService::generate($scheme, $host, $locale)` with `$locale` from the `locale` request attribute, `null` when absent (`:50-51`) | `text/plain; charset=utf-8` |
 | `LlmFullHandler` | `LlmsService::generateFull($scheme, $host, $locale)`, same locale rule | `text/plain; charset=utf-8` |
 | `MdHandler` (`:26`) | `MdService::generate($host, $uri->getHost(), $this->path, $uri->getScheme())`; `path` is the request path without the `.md` suffix, passed by the descriptor (`:45`) | `text/markdown; charset=utf-8` |
 | `RedirectHandler` (`:25`) | none: `createResponse($httpCode)->withHeader('Location', $redirectUrl)` | — |
 
 ### Laravel (`src/Handlers/Laravel/`)
 
-Same six classes, no interface, `handle(Request $request): Response` returning a Symfony `Response`: `new Response('', 404)` when the service returns `null` or the host is unknown, else `new Response($content, 200, ['Content-Type' => …])` (`MdHandler.php:32-46`, `SitemapHandler.php:31-45`, `RobotsHandler.php:31-43`, `LlmHandler.php:31`, `LlmFullHandler.php:31-47`); `RedirectHandler` answers `new Response('', $httpCode, ['Location' => $redirectUrl])` (`RedirectHandler.php:30`). The two llms handlers read `$request->attributes->get('locale')` (`LlmHandler.php:33`, `LlmFullHandler.php:33`).
+Same six classes, no interface, `handle(Request $request): Response` returning a Symfony `Response`: `new Response('', 404)` when the service returns `null` or the host is unknown, else `new Response($content, 200, ['Content-Type' => …])` (`MdHandler.php:32-46`, `SitemapHandler.php:31-45`, `RobotsHandler.php:31-43`, `LlmHandler.php:31`, `LlmFullHandler.php:31-50`); `RedirectHandler` answers `new Response('', $httpCode, ['Location' => $redirectUrl])` (`RedirectHandler.php:30`). The two llms handlers read `$request->attributes->get('locale')` (`LlmHandler.php:33`, `LlmFullHandler.php:33`) and add `Vary: Accept-Language` to their `200` answer.

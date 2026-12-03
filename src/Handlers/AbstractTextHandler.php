@@ -47,6 +47,14 @@ abstract class AbstractTextHandler implements RequestHandlerInterface
         return HostHelper::findByHostname($request->getUri()->getHost());
     }
 
+    /**
+     * Request header the document depends on, announced in `Vary`; null when the document is the same for every request.
+     */
+    protected function vary(): ?string
+    {
+        return null;
+    }
+
     protected function textResponse(?string $content): ResponseInterface
     {
         $response = $this->responseFactory->createResponse(404);
@@ -54,6 +62,10 @@ abstract class AbstractTextHandler implements RequestHandlerInterface
             $response = $this->responseFactory->createResponse(200)
                 ->withHeader('Content-Type', $this->contentType())
                 ->withBody($this->streamFactory->createStream($content));
+            $vary = $this->vary();
+            if ($vary !== null) {
+                $response = $response->withHeader('Vary', $vary);
+            }
         }
         return $response;
     }
