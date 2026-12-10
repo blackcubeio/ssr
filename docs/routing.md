@@ -2,7 +2,7 @@
 
 ## AbstractSsrRouting
 
-Base class for all SSR routing middlewares. Provides `findHandler()` which maps a request to a `HandlerDescriptor`, and `getHandlerMap()` which each concrete middleware implements to provide its framework-specific handler classes.
+Base class for all SSR routing middlewares. Provides `findHandler()` which maps a request to a `HandlerDescriptor`, and `getHandlerMap()` which `PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` implement to provide their framework-specific handler classes (`YiiSsrRoutingMiddleware` inherits the PSR one).
 
 ```
 Request → excluded prefix check → special routes → slug lookup → dispatch → Response
@@ -20,13 +20,13 @@ Request → excluded prefix check → special routes → slug lookup → dispatc
 5. `llms-full.txt` → LlmFullHandler
 6. `*.md` → MdHandler
 7. Slug lookup → redirect → RedirectHandler
-8. Slug lookup → CMS element → app handler via `HandlerDescriptor::fromElement()`
+8. Slug lookup → CMS element → app handler via `HandlerDescriptorFactory::fromElement()`
 
 Special routes and redirects use handlers from the SSR package (`Handlers/` for PSR-15, `Handlers/Laravel/` for Laravel). CMS element handlers are in the consumer application.
 
 ### Handler map
 
-Each concrete middleware provides its handler classes:
+`PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` each provide their handler classes; `YiiSsrRoutingMiddleware` extends `PsrSsrRoutingMiddleware` and inherits its map:
 
 ```php
 protected function getHandlerMap(): array
@@ -92,7 +92,7 @@ $middleware->withSpecialPaths([
 ])
 ```
 
-Defaults come from the `blackcube/ssr.routes` config parameter.
+Defaults are the `specialPaths` property of `AbstractSsrRouting`. The `routes` key of the `blackcube/ssr` config parameter declares the same values but is not read by the package: `withSpecialPaths()` is the only way to override them.
 
 ## Special route handlers
 
@@ -142,7 +142,7 @@ Entry links point to the `.md` alternate of each Content/Tag (served by `MdHandl
 
 ### `LlmFullHandler`
 
-Generates `/llms-full.txt`. Same structure as `LlmHandler` (locale selection, `PROJECT` parameters), but each node also inlines its full markdown rendered by `ElasticMdService::renderMarkdown()`, separated from its link line by a blank line. Inlined headings are shifted by +2 levels to nest under the tree (`#` → `###`); any heading that would exceed **H6** (Markdown's deepest level) is dropped along with its content, up to the next heading.
+Generates `/llms-full.txt`. Same structure as `LlmHandler` (locale selection, `PROJECT` parameters), but each node also inlines its full markdown rendered by `ElasticMdService::renderMarkdown()`, separated from its link line by a blank line. Inlined headings from `#` to `#####` are shifted by +2 levels to nest under the tree (`#` → `###`); any heading that would exceed **H6** (Markdown's deepest level) is dropped along with its content, up to the next heading. A source `######` heading is neither shifted nor dropped.
 
 ### `MdHandler`
 
@@ -225,4 +225,4 @@ The registry analyzes handler signatures to determine the dispatch mode:
 | `invoke` | Class has `__invoke()` method | CMS objects injected via `__invoke()` parameters |
 | `method` | Attribute on method or config `[Class, 'method']` | CMS objects injected via method parameters |
 
-Each middleware has its own `dispatch()` method. `YiiFallbackHandler` and `YiiThrowableResponseFactory` also have their own dispatch (PSR-7).
+`PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` each have their own `dispatch()` method; `YiiSsrRoutingMiddleware` inherits the PSR one. `YiiFallbackHandler` and `YiiThrowableResponseFactory` also have their own dispatch (PSR-7).

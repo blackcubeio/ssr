@@ -40,7 +40,7 @@ The package uses `config-plugin` for automatic Yii3 registration:
     'scanAliases' => [],                // aliases to scan (e.g. ['@app/Handlers'])
     'configHandlers' => [],             // route => handler class or [class, method]
     'configErrorHandlers' => [],        // route => error handler config
-    'routes' => [                       // override default special route paths
+    'routes' => [                       // declared but not read by the package: override the special paths with withSpecialPaths()
         'robots' => 'robots.txt',
         'sitemap' => 'sitemap.xml',
         'llms' => 'llms.txt',

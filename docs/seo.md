@@ -62,7 +62,7 @@ Xeo keywords (newline-separated) are joined into a comma-separated `<meta name="
 | `og:description` | Xeo description | when the description is set |
 | `og:image` | Xeo image | when the image is set |
 | `og:type` | Xeo OG type | when OG is enabled in Xeo |
-| `og:url` | current request URL | always |
+| `og:url` | Xeo canonical link when set, current request URL otherwise | always |
 
 ### Twitter Cards
 
@@ -82,7 +82,7 @@ When the Xeo has a canonical link, a `<link rel="canonical">` tag is generated. 
 
 ### Hreflang alternates
 
-When the content has translations (via `TranslationGroup`), hreflang `<link>` tags are generated for each language version:
+When the content has a language, a hreflang `<link>` tag is generated for the page itself, even without any translation, plus one for each translation (via `TranslationGroup`):
 
 ```html
 <link href="https://example.com/le-golf" rel="alternate" hreflang="fr">

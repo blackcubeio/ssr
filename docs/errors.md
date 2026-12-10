@@ -13,7 +13,7 @@ YiiFallbackHandler::class => [
 ],
 ```
 
-The handler looks up the error handler via `SsrRouteProvider::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptor::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
+The handler looks up the error handler via `SsrRouteProvider::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptorFactory::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
 
 Fallback handlers **never** set the locale (only valid content/tag resolutions do, via [`YiiLocaleManager`](locale.md)). The error element returned by `fromError()` uses the current locale already posted upstream.
 

@@ -12,7 +12,7 @@
 | Request / dispatch hooks on PSR | `prepareRequest()` and `prepareDispatch()` are `protected` (`src/PsrSsrRoutingMiddleware.php:81-126`); the Yii class is the example | locale, extra params, other attributes |
 | Application handlers | `#[RoutingHandler]` on a class or a public method under `scanAliases`, or `configHandlers` / `configErrorHandlers` (config wins) | one handler per Type route, error routes by code or range |
 | Handler parameters | any constructor / `__invoke()` / method parameter outside the tracked CMS types is resolved by the container through `Injector` | services next to the entities |
-| Locale on PSR / Laravel | set the `locale` request attribute (`SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE`) in your own middleware: the llms handlers read it (`src/Handlers/LlmHandler.php:45`, `src/Handlers/Laravel/LlmHandler.php:33`) | localized `llms.txt` outside Yii |
+| Locale on PSR / Laravel | set the `locale` request attribute (`SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE`) in your own middleware: the llms handlers read it (`src/Handlers/LlmHandler.php:50`, `src/Handlers/Laravel/LlmHandler.php:33`) | localized `llms.txt` outside Yii |
 | JSON-LD | bind `JsonLdBuilderInterface` to another builder; or reshape with the `withXeo()` closure | other structured data |
 | Yii error pages | `YiiFallbackHandler` and `YiiThrowableResponseFactory` wired by the application (`yii.md`) | CMS-rendered 404 / 5xx |
 | Laravel provider | extend `Laravel\BlackcubeServiceProvider`, override `register()` / `boot()` and the published config | other database, other cache |
