@@ -48,4 +48,4 @@ Static helper for HTML produced by the Quill editor. `cleanHtml(?string, bool $r
 
 ## Tests
 
-Two Codeception suites, `Unit` (`SsrRouteProviderCest`, `YiiFallbackHandlerCest`, `YiiThrowableResponseFactoryCest`) and `Integration` (`FindHandlerCest`), run with `vendor/bin/codecept run`; `tests/_bootstrap.php` builds the container and the database connection from the `.env` (`vlucas/phpdotenv`, `yiisoft/db-mysql` in `require-dev`).
+Two Codeception suites, `Unit` (`SsrRouteProviderCest`, `YiiFallbackHandlerCest`, `YiiThrowableResponseFactoryCest`) and `Integration` (`FindHandlerCest`), run with `vendor/bin/codecept run`; `tests/_bootstrap.php` only loads the autoloader and the `.env` (`:16-22`, `vlucas/phpdotenv`); the database connection and the container are built in `tests/Support/DatabaseCestTrait.php` (`:58-69`, `yiisoft/db-mysql` in `require-dev`).

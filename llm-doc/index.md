@@ -25,7 +25,7 @@
 - Three dispatch modes, decided once per handler from its signature (`:200-241`): `construct` (implements `RequestHandlerInterface`: entities through the constructor, then `handle($request)`), `invoke` (`__invoke()` parameters), `method` (method parameters). Only `Content`, `Tag`, `Content|Tag`, `Slug`, `Element` are tracked as CMS types, plus `Throwable` for error handlers (`:47-59`, `:251-296`); every other parameter is left to the container.
 - Xeo is opt-in (`withXeo()`), markdown alternate is opt-in (`withMdAlternate()`); both are immutable `with*()` clones (`src/AbstractSsrRouting.php:64-98`). Xeo data is built only when a slug id is found among the handler data (`:212-221`, `:228-264`).
 - The Yii middleware is the only one with a locale cycle: `YiiLocaleManager::applyLocale()` before resolution, `set()` after a Content / Tag is resolved, locale exposed as the `locale` request attribute (`src/YiiSsrRoutingMiddleware.php:48-76`). Error paths never set the locale, they read it (`src/YiiFallbackHandler.php:48-51`, `src/YiiThrowableResponseFactory.php:59-62`).
-- Special-route handlers only turn a dcore `Services\Xeo\*` service answer into a response: `null` from the service → `404` (`src/Handlers/AbstractTextHandler.php:50-59`, `src/Handlers/Laravel/*.php`). The content rules (sitemap, robots, llms, markdown) live in `blackcube/dcore`.
+- Special-route handlers only turn a dcore `Services\Xeo\*` service answer into a response: `null` from the service → `404` (`src/Handlers/AbstractTextHandler.php:58-71`, `src/Handlers/Laravel/*.php`). The content rules (sitemap, robots, llms, markdown) live in `blackcube/dcore`.
 
 ## Parts
 
