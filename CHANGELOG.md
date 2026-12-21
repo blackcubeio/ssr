@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `yiisoft/aliases` and `yiisoft/cache`: `SsrRouteProvider` scans the routes with them whatever the framework;
+  they were suggestions. `yiisoft/translator` joins the suggestions, for `YiiLocaleManager`.
+
 ## [1.1.1] - 2026-12-03
 
 ### Added
