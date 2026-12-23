@@ -28,7 +28,7 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
-        "blackcube/dcore": "^1.0",
+        "blackcube/dcore": "^2.0",
         "psr/http-message": "^2.0",
         "psr/http-server-middleware": "^1.0",
         "psr/log": "^3.0",
@@ -80,7 +80,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         },
         "config-plugin-file": "config/configuration.php"
     },

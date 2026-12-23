@@ -13,7 +13,7 @@
 | Yii only | `YiiLocaleManager`, `YiiFallbackHandler`, `YiiThrowableResponseFactory` |
 | Laravel only | `Laravel\BlackcubeServiceProvider`, `config/laravel/blackcube.php` |
 | Helper | `Helpers\Quill` (cleans Quill editor HTML) |
-| Requires | PHP ^8.2, `blackcube/dcore` ^1.0, `psr/http-message` ^2.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0, `yiisoft/aliases` ^3.1 and `yiisoft/cache` ^3.2 (the route scan of `SsrRouteProvider`), `yiisoft/injector` ^1.2 (`composer.json:29-38`). Everything framework-specific is a `suggest` (`:39-53`): yiisoft assets / html / i18n / request-provider / session / translator / view / yii-view-renderer for Yii, slim + php-di for PSR, `illuminate/http` for Laravel. |
+| Requires | PHP ^8.2, `blackcube/dcore` ^2.0, `psr/http-message` ^2.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0, `yiisoft/aliases` ^3.1 and `yiisoft/cache` ^3.2 (the route scan of `SsrRouteProvider`), `yiisoft/injector` ^1.2 (`composer.json:29-38`). Everything framework-specific is a `suggest` (`:39-53`): yiisoft assets / html / i18n / request-provider / session / translator / view / yii-view-renderer for Yii, slim + php-di for PSR, `illuminate/http` for Laravel. |
 | Yii config | config-plugin (`config/configuration.php:12-15`): `config/web/params.php` (`blackcube/ssr`: `scanAttributes`, `scanAliases`, `configHandlers`, `configErrorHandlers`, `routes`), `config/web/di.php` (`SsrRouteProviderInterface` → `SsrRouteProvider`, `YiiSsrRoutingMiddleware` with `YiiLocaleManager`, `SsrRoutingMiddlewareInterface`, the four dcore Xeo services). PSR: `config/psr/definitions.php` (PHP-DI). Laravel: `config/laravel/blackcube.php`. |
 | License | BSD-3-Clause |
 
