@@ -30,7 +30,7 @@ static function (SsrRoutingMiddlewareInterface $middleware): SsrRoutingMiddlewar
 },
 ```
 
-Suggested yiisoft packages for this binding (`composer.json:40-47`): assets, html, i18n, request-provider, session, translator, view, yii-view-renderer.
+Suggested yiisoft packages for this binding (`composer.json:42-49`): assets, html, i18n, request-provider, session, translator, view, yii-view-renderer.
 
 ## PSR-15 (PHP-DI)
 
