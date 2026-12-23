@@ -62,7 +62,7 @@ Xeo keywords (newline-separated) are joined into a comma-separated `<meta name="
 | `og:description` | Xeo description | when the description is set |
 | `og:image` | Xeo image | when the image is set |
 | `og:type` | Xeo OG type | when OG is enabled in Xeo |
-| `og:url` | current request URL | always |
+| `og:url` | Xeo canonical link when set, current request URL otherwise | always |
 
 ### Twitter Cards
 
@@ -82,7 +82,7 @@ When the Xeo has a canonical link, a `<link rel="canonical">` tag is generated. 
 
 ### Hreflang alternates
 
-When the content has translations (via `TranslationGroup`), hreflang `<link>` tags are generated for each language version:
+When the content has a language, a hreflang `<link>` tag is generated for the page itself, even without any translation, plus one for each translation (via `TranslationGroup`):
 
 ```html
 <link href="https://example.com/le-golf" rel="alternate" hreflang="fr">
@@ -113,6 +113,8 @@ Link: <https://example.com/le-golf.md>; rel="alternate"; type="text/markdown"
 |---|---|---|
 | `pageTitle` | Xeo title | Page title for `<title>` tag |
 | `htmlLang` | Content language | Language code for `<html lang="...">` |
+
+Both come from the element's Xeo. Until the element has an **active Xeo with a title** (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool), `pageTitle` is not injected, so a layout printing `$pageTitle ?? ''` renders an empty `<title>`. The other tags do not need the title: the robots, description, keywords, `og:image`, `og:type` and `twitter:card` tags and the JSON-LD need an **active Xeo**; `og:url`, the hreflang links and `htmlLang` are emitted without one. The handler and the view have nothing to do for it: it is contributor data.
 
 ## JSON-LD
 

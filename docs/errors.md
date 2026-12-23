@@ -13,9 +13,21 @@ YiiFallbackHandler::class => [
 ],
 ```
 
-The handler looks up the error handler via `SsrRouteProvider::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptor::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
+The handler looks up the error handler via `SsrRouteProvider::getErrorHandlerInfo(404)`, resolves CMS data through `HandlerDescriptorFactory::fromError()`, dispatches via its own `dispatch()` method, and sets the response status to 404.
 
 Fallback handlers **never** set the locale (only valid content/tag resolutions do, via [`YiiLocaleManager`](locale.md)). The error element returned by `fromError()` uses the current locale already posted upstream.
+
+### What `fromError()` needs in the database
+
+`HandlerDescriptorFactory::fromError($route, $languageId)` looks for the **Type** whose `handler` equals the error route (`not-found`, `error-404`, whatever the attribute says), then for the first **active** Content (then Tag) of that type in the current language, falling back to any language. When either is missing it returns `null` and the request ends in the default handler: the bare Yii 404 page, even though the error handler and its view are in place.
+
+So an error page is a page like any other, with three pieces:
+
+1. the handler and its view (the developer);
+2. a type carrying the route, usually created by a migration (the developer);
+3. one active element of that type per language, with its own page schema and blocs (the contributor).
+
+The same rule applies to `YiiThrowableResponseFactory` below for the 5xx pages.
 
 ## YiiThrowableResponseFactory
 
@@ -54,11 +66,14 @@ The `Throwable` is available to error handlers both by type (`Throwable::class`)
 ```php
 // Exact code
 #[RoutingHandler(route: 'error-404', errorCode: 404)]
-final class NotFoundHandler implements RequestHandlerInterface { }
+class NotFoundHandler implements RequestHandlerInterface { }
 
 // Code range
 #[RoutingHandler(route: 'error-5xx', errorCodesRange: [500, 599])]
-final class ServerErrorHandler { }
+class ServerErrorHandler
+{
+    public function __invoke(Throwable $exception, ServerRequestInterface $request): ResponseInterface { }
+}
 ```
 
 ### Via config

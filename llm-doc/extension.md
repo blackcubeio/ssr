@@ -12,7 +12,7 @@
 | Request / dispatch hooks on PSR | `prepareRequest()` and `prepareDispatch()` are `protected` (`src/PsrSsrRoutingMiddleware.php:81-126`); the Yii class is the example | locale, extra params, other attributes |
 | Application handlers | `#[RoutingHandler]` on a class or a public method under `scanAliases`, or `configHandlers` / `configErrorHandlers` (config wins) | one handler per Type route, error routes by code or range |
 | Handler parameters | any constructor / `__invoke()` / method parameter outside the tracked CMS types is resolved by the container through `Injector` | services next to the entities |
-| Locale on PSR / Laravel | set the `locale` request attribute (`SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE`) in your own middleware: the llms handlers read it (`src/Handlers/LlmHandler.php:45`, `src/Handlers/Laravel/LlmHandler.php:33`) | localized `llms.txt` outside Yii |
+| Locale on PSR / Laravel | set the `locale` request attribute (`SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE`) in your own middleware: the llms handlers read it (`src/Handlers/LlmHandler.php:50`, `src/Handlers/Laravel/LlmHandler.php:33`) | localized `llms.txt` outside Yii |
 | JSON-LD | bind `JsonLdBuilderInterface` to another builder; or reshape with the `withXeo()` closure | other structured data |
 | Yii error pages | `YiiFallbackHandler` and `YiiThrowableResponseFactory` wired by the application (`yii.md`) | CMS-rendered 404 / 5xx |
 | Laravel provider | extend `Laravel\BlackcubeServiceProvider`, override `register()` / `boot()` and the published config | other database, other cache |
@@ -29,6 +29,6 @@
 | Scan cache key and file discovery | `private const CACHE_KEY`, `private getFilesToScan()` / `getClassFromFile()` (`:42`, `:379-434`); one class per file, `.php` only |
 | Meta / link tags set | `private buildMetaTags()`, fixed keys in `getLinkTags()` (`src/Services/XeoInjection.php:63-190`) |
 | Request attribute names | `xeo`, `ogUrl`, `jsonLds`, `mdAlternateUrl`, `locale` hardcoded in the middlewares |
-| Yii error dispatch | `private dispatch()` in `YiiFallbackHandler` and `YiiThrowableResponseFactory`; status forced to 404 / the throwable code |
+| Yii error dispatch | `private dispatch()` in `YiiFallbackHandler` and `YiiThrowableResponseFactory`; status forced to 404 / the status resolved from the throwable (its code in 400–599, else 500) |
 | Locale sources | session then `Accept-Language`, session key `locale`, supported list static per process (`src/YiiLocaleManager.php:34-37`, `:70-97`) |
 | Special-route content | produced by `blackcube/dcore` `Services\Xeo\*`: the ssr handlers only wrap the string |

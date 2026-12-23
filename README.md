@@ -1,6 +1,6 @@
 # Blackcube SSR
 
-Server-side routing bridge for Blackcube CMS. Maps dcore slugs to PHP handlers, injects SEO metadata, handles errors — all through PSR-15 middleware.
+Server-side routing bridge for Blackcube CMS. Maps dcore slugs to PHP handlers, injects SEO metadata, handles errors — through PSR-15 middleware (Yii, Slim) and a Laravel middleware.
 
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 [![Packagist Version](https://img.shields.io/packagist/v/blackcube/ssr.svg)](https://packagist.org/packages/blackcube/ssr)
@@ -33,7 +33,7 @@ composer require blackcube/ssr
 
 ```php
 #[RoutingHandler(route: 'page')]
-final class PageHandler implements RequestHandlerInterface
+class PageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Content $content,

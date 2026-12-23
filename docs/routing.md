@@ -2,7 +2,7 @@
 
 ## AbstractSsrRouting
 
-Base class for all SSR routing middlewares. Provides `findHandler()` which maps a request to a `HandlerDescriptor`, and `getHandlerMap()` which each concrete middleware implements to provide its framework-specific handler classes.
+Base class for all SSR routing middlewares. Provides `findHandler()` which maps a request to a `HandlerDescriptor`, and `getHandlerMap()` which `PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` implement to provide their framework-specific handler classes (`YiiSsrRoutingMiddleware` inherits the PSR one).
 
 ```
 Request → excluded prefix check → special routes → slug lookup → dispatch → Response
@@ -20,13 +20,13 @@ Request → excluded prefix check → special routes → slug lookup → dispatc
 5. `llms-full.txt` → LlmFullHandler
 6. `*.md` → MdHandler
 7. Slug lookup → redirect → RedirectHandler
-8. Slug lookup → CMS element → app handler via `HandlerDescriptor::fromElement()`
+8. Slug lookup → CMS element → app handler via `HandlerDescriptorFactory::fromElement()`
 
 Special routes and redirects use handlers from the SSR package (`Handlers/` for PSR-15, `Handlers/Laravel/` for Laravel). CMS element handlers are in the consumer application.
 
 ### Handler map
 
-Each concrete middleware provides its handler classes:
+`PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` each provide their handler classes; `YiiSsrRoutingMiddleware` extends `PsrSsrRoutingMiddleware` and inherits its map:
 
 ```php
 protected function getHandlerMap(): array
@@ -92,7 +92,7 @@ $middleware->withSpecialPaths([
 ])
 ```
 
-Defaults come from the `blackcube/ssr.routes` config parameter.
+Defaults are the `specialPaths` property of `AbstractSsrRouting`. The `routes` key of the `blackcube/ssr` config parameter declares the same values but is not read by the package: `withSpecialPaths()` is the only way to override them.
 
 ## Special route handlers
 
@@ -115,7 +115,7 @@ Generates `/sitemap.xml`. For each Content and Tag, checks that the Slug has an 
 
 ### `RobotsHandler`
 
-Generates `/robots.txt`. Reads the `GlobalXeo` of kind `"Robots"` for the current host.
+Generates `/robots.txt`. Reads the `GlobalXeo` of kind `"Robots"` for the current host. **Returns 404 while the host has no active one** (`RobotsService::generate()` returns `null`): on a fresh application `/robots.txt`, `/llms.txt`, `/llms-full.txt` and `/sitemap.xml` all answer 404 until their data exists, which is the expected state, not a routing failure. `/sitemap.xml` answers 404 while it has no URL: no slug with an active `Sitemap` and no URL in the `Sitemap` GlobalXeo of the host (`SitemapService::generate()` returns `null`).
 
 ### `LlmHandler`
 
@@ -142,7 +142,7 @@ Entry links point to the `.md` alternate of each Content/Tag (served by `MdHandl
 
 ### `LlmFullHandler`
 
-Generates `/llms-full.txt`. Same structure as `LlmHandler` (locale selection, `PROJECT` parameters), but each node also inlines its full markdown rendered by `ElasticMdService::renderMarkdown()`, separated from its link line by a blank line. Inlined headings are shifted by +2 levels to nest under the tree (`#` → `###`); any heading that would exceed **H6** (Markdown's deepest level) is dropped along with its content, up to the next heading.
+Generates `/llms-full.txt`. Same structure as `LlmHandler` (locale selection, `PROJECT` parameters), but each node also inlines its full markdown rendered by `ElasticMdService::renderMarkdown()`, separated from its link line by a blank line. Inlined headings from `#` to `#####` are shifted by +2 levels to nest under the tree (`#` → `###`); any heading that would exceed **H6** (Markdown's deepest level) is dropped along with its content, up to the next heading. A source `######` heading is neither shifted nor dropped.
 
 ### `MdHandler`
 
@@ -165,6 +165,8 @@ Route provider that maps route names to handler classes. Merges attribute-scanne
 ### Attribute scanning
 
 When `scanAttributes` is `true`, the provider scans all PHP files in `scanAliases` directories for `#[RoutingHandler]` attributes on classes and public methods. Results are cached with `FileDependency`.
+
+The dependency covers the files present at scan time. With the yiisoft default `ArrayCache` the scan runs on every request, so a new handler file is routable, and listed in the dboard Type form, as soon as it is written. With a persistent cache (Redis, file) a handler file **added** later is not seen until the registry cache entry is cleared; an edited file is.
 
 ### Config handlers
 
@@ -192,13 +194,13 @@ PHP 8 attribute to mark classes or methods as route handlers.
 
 ```php
 #[RoutingHandler(route: 'page')]
-final class PageHandler implements RequestHandlerInterface { }
+class PageHandler implements RequestHandlerInterface { }
 ```
 
 ### Normal route (Laravel — method level)
 
 ```php
-final class PageHandler
+class PageHandler
 {
     #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response { }
@@ -209,10 +211,13 @@ final class PageHandler
 
 ```php
 #[RoutingHandler(route: 'error-404', errorCode: 404)]
-final class NotFoundHandler { }
+class NotFoundHandler implements RequestHandlerInterface { }
 
 #[RoutingHandler(route: 'error-5xx', errorCodesRange: [500, 599])]
-final class ServerErrorHandler { }
+class ServerErrorHandler
+{
+    public function __invoke(Throwable $exception, ServerRequestInterface $request): ResponseInterface { }
+}
 ```
 
 ## Handler modes
@@ -225,4 +230,4 @@ The registry analyzes handler signatures to determine the dispatch mode:
 | `invoke` | Class has `__invoke()` method | CMS objects injected via `__invoke()` parameters |
 | `method` | Attribute on method or config `[Class, 'method']` | CMS objects injected via method parameters |
 
-Each middleware has its own `dispatch()` method. `YiiFallbackHandler` and `YiiThrowableResponseFactory` also have their own dispatch (PSR-7).
+`PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` each have their own `dispatch()` method; `YiiSsrRoutingMiddleware` inherits the PSR one. `YiiFallbackHandler` and `YiiThrowableResponseFactory` also have their own dispatch (PSR-7).

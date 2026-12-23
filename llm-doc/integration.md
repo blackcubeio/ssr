@@ -30,7 +30,7 @@ static function (SsrRoutingMiddlewareInterface $middleware): SsrRoutingMiddlewar
 },
 ```
 
-Suggested yiisoft packages for this binding (`composer.json:38-46`): aliases, assets, cache, html, i18n, request-provider, session, view, yii-view-renderer.
+Suggested yiisoft packages for this binding (`composer.json:42-49`): assets, html, i18n, request-provider, session, translator, view, yii-view-renderer.
 
 ## PSR-15 (PHP-DI)
 
@@ -40,7 +40,7 @@ Suggested yiisoft packages for this binding (`composer.json:38-46`): aliases, as
 
 `Laravel\BlackcubeServiceProvider` (`src/Laravel/BlackcubeServiceProvider.php:52`): `register()` (`:54`) merges `config/laravel/blackcube.php` under `blackcube`, binds `Aliases`, the PSR-17 factories (`httpsoft/http-message`, `singletonIf`), a yiisoft/db MySQL `Driver` + `Connection` from `blackcube.db`, `CacheInterface`, yiisoft `Injector`, `JsonLdBuilderInterface`, `SsrRouteProviderInterface` → `SsrRouteProvider` with the `blackcube.ssr` params, `HandlerDescriptorFactory`, `FileProvider` and `CacheFile` from `blackcube.fileProvider` / `blackcube.cacheFile`, the dcore Xeo services, and `LaravelSsrRoutingMiddleware` built from `excludedPrefixes`, `xeo`, `mdAlternate`. `boot()` (`:130`) publishes the config under the `blackcube-config` tag, calls `Blackcube\Injector\Injector::init($this->app)` and `ConnectionProvider::set(...)`.
 
-`config/laravel/blackcube.php:17-52`: `db` (`dsn`, `user`, `password` from `env()`), `ssr` (`scanAttributes`, `scanAliases`, `configHandlers`, `configErrorHandlers`, `excludedPrefixes = ['api/']`, `xeo = true`, `mdAlternate = true`), `fileProvider` (`@blfs` → `base_path('data')`, `@bltmp` → `storage_path('tmp')`), `cacheFile` (`public_path('assets')`, `/assets`). The application extends the provider, lists it in `bootstrap/providers.php`, appends `LaravelSsrRoutingMiddleware` in `bootstrap/app.php`, and writes handlers with method-level attributes (`method` mode). `illuminate/http` is a `suggest` (`composer.json:51`).
+`config/laravel/blackcube.php:17-52`: `db` (`dsn`, `user`, `password` from `env()`), `ssr` (`scanAttributes`, `scanAliases`, `configHandlers`, `configErrorHandlers`, `excludedPrefixes = ['api/']`, `xeo = true`, `mdAlternate = true`), `fileProvider` (`@blfs` → `base_path('data')`, `@bltmp` → `storage_path('tmp')`), `cacheFile` (`public_path('assets')`, `/assets`). The application extends the provider, lists it in `bootstrap/providers.php`, appends `LaravelSsrRoutingMiddleware` in `bootstrap/app.php`, and writes handlers with method-level attributes (`method` mode). `illuminate/http` is a `suggest` (`composer.json:52`).
 
 ## `Helpers\Quill` (`src/Helpers/Quill.php`)
 
@@ -48,4 +48,4 @@ Static helper for HTML produced by the Quill editor. `cleanHtml(?string, bool $r
 
 ## Tests
 
-Two Codeception suites, `Unit` (`SsrRouteProviderCest`, `YiiFallbackHandlerCest`, `YiiThrowableResponseFactoryCest`) and `Integration` (`FindHandlerCest`), run with `vendor/bin/codecept run`; `tests/_bootstrap.php` builds the container and the database connection from the `.env` (`vlucas/phpdotenv`, `yiisoft/db-mysql` in `require-dev`).
+Two Codeception suites, `Unit` (`SsrRouteProviderCest`, `YiiFallbackHandlerCest`, `YiiThrowableResponseFactoryCest`) and `Integration` (`FindHandlerCest`), run with `vendor/bin/codecept run`; `tests/_bootstrap.php` only loads the autoloader and the `.env` (`:16-22`, `vlucas/phpdotenv`); the database connection and the container are built in `tests/Support/DatabaseCestTrait.php` (`:58-69`, `yiisoft/db-mysql` in `require-dev`).

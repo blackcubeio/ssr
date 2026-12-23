@@ -11,7 +11,7 @@ Request → SsrRoutingMiddleware → findHandler() → HandlerDescriptor → dis
                           slug lookup → CMS element → handler
 ```
 
-`AbstractSsrRouting` provides the shared `findHandler()` logic. Each concrete middleware extends it, provides its framework-specific handler classes via `getHandlerMap()`, and dispatches the resolved handler.
+`AbstractSsrRouting` provides the shared `findHandler()` logic. `PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` extend it, provide their framework-specific handler classes via `getHandlerMap()`, and dispatch the resolved handler; `YiiSsrRoutingMiddleware` extends `PsrSsrRoutingMiddleware` and inherits both.
 
 | Implementation | Framework | Xeo delivery |
 |---|---|---|

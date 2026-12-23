@@ -28,20 +28,23 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
-        "blackcube/dcore": "^1.0",
+        "blackcube/dcore": "^2.0",
+        "blackcube/fileprovider": "^2.0",
+        "blackcube/injector": "^2.0",
         "psr/http-message": "^2.0",
         "psr/http-server-middleware": "^1.0",
         "psr/log": "^3.0",
+        "yiisoft/aliases": "^3.1",
+        "yiisoft/cache": "^3.2",
         "yiisoft/injector": "^1.2"
     },
     "suggest": {
-        "yiisoft/aliases": "Required for YiiSsrRoutingMiddleware (^3.1)",
         "yiisoft/assets": "Required for YiiSsrRoutingMiddleware — JSON-LD asset injection (^5.1)",
-        "yiisoft/cache": "Required for SsrRouteProvider caching (^3.2)",
         "yiisoft/html": "Required for YiiSsrRoutingMiddleware — XeoInjection HTML tags (^3.12)",
         "yiisoft/i18n": "Required for YiiThrowableResponseFactory, YiiFallbackHandler and YiiLocaleManager — locale-aware error pages (^2.0)",
         "yiisoft/request-provider": "Required for YiiSsrRoutingMiddleware (^1.3)",
         "yiisoft/session": "Required for YiiSsrRoutingMiddleware and YiiLocaleManager (^3.0)",
+        "yiisoft/translator": "Required for YiiLocaleManager (^3.2)",
         "yiisoft/view": "Required for YiiSsrRoutingMiddleware — XeoInjection view layer (^12.2)",
         "yiisoft/yii-view-renderer": "Required for YiiSsrRoutingMiddleware — WebViewRenderer injections (^7.4)",
         "slim/slim": "Required for PsrSsrRoutingMiddleware (Slim, Mezzio, etc.) (^4.14)",
@@ -55,9 +58,7 @@
         "codeception/module-asserts": "^3.3",
         "httpsoft/http-message": "^1.1",
         "vlucas/phpdotenv": "^5.8",
-        "yiisoft/aliases": "^3.1",
         "yiisoft/assets": "^5.1",
-        "yiisoft/cache": "^3.2",
         "yiisoft/db-migration": "^2.2",
         "yiisoft/db-mysql": "^2.0",
         "yiisoft/di": "^1.5",
@@ -81,7 +82,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         },
         "config-plugin-file": "config/configuration.php"
     },

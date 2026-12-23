@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-12-23
+
+### Changed
+
+- The major version follows the Blackcube 2.0.0 packages.
+- Requires `blackcube/dcore`, `blackcube/fileprovider` and `blackcube/injector` `^2.0`.
+- Requires `yiisoft/aliases` and `yiisoft/cache`: `SsrRouteProvider` scans the routes with them whatever the framework;
+  they were suggestions. `yiisoft/translator` joins the suggestions, for `YiiLocaleManager`.
+
+### Documentation
+
+- Error pages: `fromError()` needs a Type carrying the error route and an active element per language, otherwise the default 404 answers (`docs/errors.md`, `llm-doc/yii.md`).
+- Special routes: 404 on `/robots.txt`, `/llms*.txt` and `/sitemap.xml` is the expected state of a fresh application (`docs/routing.md`, `llm-doc/handlers.md`).
+- Handler registry: a persistent cache does not see a handler file added after the scan (`docs/routing.md`, `llm-doc/handlers.md`).
+- SEO: `pageTitle`, meta tags and JSON-LD need an active Xeo with a title (`docs/seo.md`, `llm-doc/seo.md`).
+
 ## [1.1.1] - 2026-12-03
 
 ### Added

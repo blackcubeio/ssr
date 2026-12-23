@@ -13,7 +13,7 @@ The SSR package is built on a layered architecture:
 | Error | `YiiFallbackHandler`, `YiiThrowableResponseFactory` | Yii error handling (PSR-15) |
 | Locale | `YiiLocaleManager` | Yii locale state (set/get/applyLocale) — session-backed |
 
-Each concrete middleware provides its handler classes via `getHandlerMap()` and implements its own `dispatch()` method.
+`PsrSsrRoutingMiddleware` and `LaravelSsrRoutingMiddleware` each provide their handler classes via `getHandlerMap()` and implement their own `dispatch()` method. `YiiSsrRoutingMiddleware` extends `PsrSsrRoutingMiddleware`: it inherits both and only overrides the constructor, `prepareRequest()` and `prepareDispatch()`.
 
 ### Middleware configuration
 
@@ -65,7 +65,7 @@ Slim handlers implement `RequestHandlerInterface` with CMS entities in the const
 
 ```php
 #[RoutingHandler(route: 'page')]
-final class PageHandler implements RequestHandlerInterface
+class PageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,
@@ -97,7 +97,7 @@ When Xeo is enabled, `LaravelSsrRoutingMiddleware` stores SEO data in `$request-
 Laravel handlers use method-level `#[RoutingHandler]` attributes with CMS entities as method parameters:
 
 ```php
-final class PageHandler
+class PageHandler
 {
     #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response
@@ -124,8 +124,8 @@ $middleware->append(LaravelSsrRoutingMiddleware::class);
 
 | Method | Description |
 |---|---|
-| `Quill::toRaw(?string $html, array $keepTags = ['p'])` | Strip all tags except `$keepTags`, after cleaning |
-| `Quill::cleanHtml(?string $html, bool $removeStyles, bool $removeEmptyTags, bool $removeSpan)` | Remove inline styles, empty tags, and `<span>` wrappers |
+| `Quill::toRaw(?string $htmlContent, array $keepTags = ['p'])` | Strip all tags except `$keepTags`, after cleaning |
+| `Quill::cleanHtml(?string $htmlContent, bool $removeStyles = true, bool $removeEmptyTags = true, bool $removeSpan = true)` | Remove inline styles, empty tags, and `<span>` wrappers |
 
 ```php
 use Blackcube\Ssr\Helpers\Quill;

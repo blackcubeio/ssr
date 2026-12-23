@@ -7,7 +7,7 @@ Centralized locale state for Yii apps. Single source for `set` / `get` / `applyL
 ```php
 use Blackcube\Ssr\YiiLocaleManager;
 
-final class YiiLocaleManager
+class YiiLocaleManager
 {
     public function set(string $lang): void;
     public function get(): string;
@@ -32,7 +32,7 @@ The URL path is **never** parsed. The locale is set strictly from a resolved CMS
 | 1 | `YiiSsrRoutingMiddleware::process()` | `$localeManager->applyLocale($request)` — restore from session/Accept-Language |
 | 2 | `YiiSsrRoutingMiddleware::process()` | When a valid `Content`/`Tag` is resolved from a slug: `$localeManager->set($element->getLanguageId())` — posts to `LocaleProvider` and session |
 | 2b | `YiiSsrRoutingMiddleware::process()` | Exposes the resolved locale as the `SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE` request attribute, so path-less handlers (e.g. `LlmHandler`) can read it via `$request->getAttribute(...)`. Absent on Slim/Laravel, which have no locale cycle. |
-| 3 | `YiiFallbackHandler` / `YiiThrowableResponseFactory` | Read `$localeProvider->get()->language()` (already posted upstream) and pass it to `HandlerDescriptor::fromError($route, $languageId)` |
+| 3 | `YiiFallbackHandler` / `YiiThrowableResponseFactory` | Read `$localeProvider->get()->asString()` (already posted upstream) and pass it to `$handlerDescriptorFactory->fromError($route, $languageId)` (dcore `HandlerDescriptorFactory`) |
 | 4 | Error handlers | Render with the current locale. Fallbacks **never** set the locale. |
 
 ## Supported locales
@@ -60,7 +60,7 @@ YiiSsrRoutingMiddleware::class => [
 ],
 ```
 
-`YiiSsrRoutingMiddleware` accepts `?YiiLocaleManager $localeManager = null` — passing `null` disables the locale cycle (legacy mode).
+`YiiSsrRoutingMiddleware` accepts `?YiiLocaleManager $localeManager = null` — passing `null` disables the locale cycle.
 
 ## Requirements
 
