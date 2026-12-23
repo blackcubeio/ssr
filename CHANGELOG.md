@@ -2,12 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
 ### Changed
 
 - The major version follows the Blackcube 2.0.0 packages.
-- Requires `blackcube/dcore` `^2.0`.
+- Requires `blackcube/dcore`, `blackcube/fileprovider` and `blackcube/injector` `^2.0`.
 - Requires `yiisoft/aliases` and `yiisoft/cache`: `SsrRouteProvider` scans the routes with them whatever the framework;
   they were suggestions. `yiisoft/translator` joins the suggestions, for `YiiLocaleManager`.
 
