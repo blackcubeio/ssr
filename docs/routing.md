@@ -124,7 +124,7 @@ Generates `/llms.txt` **for the current locale**. Reads the `LlmMenu` tree (3 le
 - **Locale** — the current locale comes from the `SsrRoutingMiddlewareInterface::LOCALE_ATTRIBUTE` request attribute, set by `YiiSsrRoutingMiddleware` (see [Locale](locale.md); absent on Slim/Laravel). A **single** root is rendered: the one whose linked Content/Tag matches the locale, falling back to the first root.
 - **H1** — the single `#` heading is the `PROJECT` / `NAME` parameter (read via dcore `ParameterHelper`). **Returns 404 when it is not set.**
 - **Summary** — an optional `>` blockquote comes from the `PROJECT` / `SUMMARY` parameter.
-- **Structure** — the root node renders as an intro link, level-2 nodes open `##` sections, level-3 nodes are list items. Links use `[name](url): description`, where `name` is the menu node name and `description` is the node description (falling back to the linked entity title).
+- **Structure** — the root node renders as an intro link, level-2 nodes open `##` sections, level-3 nodes are list items. A node whose linked content or tag is not published is left out, with the nodes under it. Links use `[name](url): description`, where `name` is the menu node name and `description` is the node description (falling back to the linked entity title).
 
 ```
 # Blackcube                                ← PROJECT/NAME
