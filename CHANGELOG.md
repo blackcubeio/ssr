@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 - Special routes: 404 on `/robots.txt`, `/llms*.txt` and `/sitemap.xml` is the expected state of a fresh application (`docs/routing.md`, `llm-doc/handlers.md`).
 - Handler registry: a persistent cache does not see a handler file added after the scan (`docs/routing.md`, `llm-doc/handlers.md`).
 - SEO: `pageTitle`, meta tags and JSON-LD need an active Xeo with a title (`docs/seo.md`, `llm-doc/seo.md`).
+- llms.txt: a menu node whose content or tag is not published is left out, with the nodes under it (`docs/routing.md`).
 
 ## [1.1.1] - 2026-12-03
 
