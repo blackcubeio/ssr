@@ -114,7 +114,7 @@ Link: <https://example.com/le-golf.md>; rel="alternate"; type="text/markdown"
 | `pageTitle` | Xeo title | Page title for `<title>` tag |
 | `htmlLang` | Content language | Language code for `<html lang="...">` |
 
-Both come from the element's Xeo. Until the element has an **active Xeo with a title** (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool), `pageTitle` is not injected, so a layout printing `$pageTitle ?? ''` renders an empty `<title>`, and no meta tag nor JSON-LD is emitted either. The handler and the view have nothing to do for it: it is contributor data.
+Both come from the element's Xeo. Until the element has an **active Xeo with a title** (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool), `pageTitle` is not injected, so a layout printing `$pageTitle ?? ''` renders an empty `<title>`. The other tags do not need the title: the robots, description, keywords, `og:image`, `og:type` and `twitter:card` tags and the JSON-LD need an **active Xeo**; `og:url`, the hreflang links and `htmlLang` are emitted without one. The handler and the view have nothing to do for it: it is contributor data.
 
 ## JSON-LD
 

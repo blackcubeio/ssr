@@ -25,7 +25,7 @@ Implements the three yii-view-renderer injection interfaces: `MetaTagsInjectionI
 
 ### `getLayoutParameters()` (`:136-149`)
 
-`pageTitle` = Xeo title, `htmlLang` = `$xeo->language`, each when not null. A layout that prints `$pageTitle` in `<title>` therefore stays empty, and no meta tag nor JSON-LD is emitted, until the element has an active Xeo with a title (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool); the handler and the view have nothing to do for it.
+`pageTitle` = Xeo title, `htmlLang` = `$xeo->language`, each when not null. A layout that prints `$pageTitle` in `<title>` therefore stays empty until the element has an active Xeo with a title (dboard Xeo tab, or the `xeo` section of the mcp `content.update` tool); the handler and the view have nothing to do for it. `Xeo::from($slugId)` returns a Xeo for any existing slug, its fields filled only from an active Xeo (dcore `src/Helpers/Xeo.php:58-98`): the robots, description, keywords, `og:image`, `og:type`, `twitter:card` tags need an active Xeo, `og:url` is always emitted (`src/Services/XeoInjection.php:117-127`), hreflang links and `htmlLang` come from the element language; JSON-LD needs an active Xeo (dcore `src/Services/JsonLdBuilder.php:41-42`).
 
 ### JSON-LD (`:195-227`)
 

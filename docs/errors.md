@@ -66,11 +66,14 @@ The `Throwable` is available to error handlers both by type (`Throwable::class`)
 ```php
 // Exact code
 #[RoutingHandler(route: 'error-404', errorCode: 404)]
-final class NotFoundHandler implements RequestHandlerInterface { }
+class NotFoundHandler implements RequestHandlerInterface { }
 
 // Code range
 #[RoutingHandler(route: 'error-5xx', errorCodesRange: [500, 599])]
-final class ServerErrorHandler { }
+class ServerErrorHandler
+{
+    public function __invoke(Throwable $exception, ServerRequestInterface $request): ResponseInterface { }
+}
 ```
 
 ### Via config

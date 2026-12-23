@@ -29,6 +29,6 @@
 | Scan cache key and file discovery | `private const CACHE_KEY`, `private getFilesToScan()` / `getClassFromFile()` (`:42`, `:379-434`); one class per file, `.php` only |
 | Meta / link tags set | `private buildMetaTags()`, fixed keys in `getLinkTags()` (`src/Services/XeoInjection.php:63-190`) |
 | Request attribute names | `xeo`, `ogUrl`, `jsonLds`, `mdAlternateUrl`, `locale` hardcoded in the middlewares |
-| Yii error dispatch | `private dispatch()` in `YiiFallbackHandler` and `YiiThrowableResponseFactory`; status forced to 404 / the throwable code |
+| Yii error dispatch | `private dispatch()` in `YiiFallbackHandler` and `YiiThrowableResponseFactory`; status forced to 404 / the status resolved from the throwable (its code in 400–599, else 500) |
 | Locale sources | session then `Accept-Language`, session key `locale`, supported list static per process (`src/YiiLocaleManager.php:34-37`, `:70-97`) |
 | Special-route content | produced by `blackcube/dcore` `Services\Xeo\*`: the ssr handlers only wrap the string |

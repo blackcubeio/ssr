@@ -65,7 +65,7 @@ Slim handlers implement `RequestHandlerInterface` with CMS entities in the const
 
 ```php
 #[RoutingHandler(route: 'page')]
-final class PageHandler implements RequestHandlerInterface
+class PageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,
@@ -97,7 +97,7 @@ When Xeo is enabled, `LaravelSsrRoutingMiddleware` stores SEO data in `$request-
 Laravel handlers use method-level `#[RoutingHandler]` attributes with CMS entities as method parameters:
 
 ```php
-final class PageHandler
+class PageHandler
 {
     #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response

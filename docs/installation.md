@@ -7,6 +7,13 @@ composer require blackcube/ssr
 ## Requirements
 
 - PHP 8.2+
+- `blackcube/dcore ^2.0`
+- `psr/http-message ^2.0`
+- `psr/http-server-middleware ^1.0`
+- `psr/log ^3.0`
+- `yiisoft/aliases ^3.1`
+- `yiisoft/cache ^3.2`
+- `yiisoft/injector ^1.2`
 - A DB driver for `yiisoft/db` (`yiisoft/db-mysql`, `yiisoft/db-sqlite`, `yiisoft/db-pgsql`)
 
 ## Getting started
@@ -196,7 +203,7 @@ namespace App\Providers;
 
 use Blackcube\Ssr\Laravel\BlackcubeServiceProvider as BaseBlackcubeServiceProvider;
 
-final class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
+class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
 {
 }
 ```
@@ -273,7 +280,7 @@ Laravel handlers use method-level `#[RoutingHandler]` attributes. CMS entities a
 ```php
 use Blackcube\Ssr\Attributes\RoutingHandler;
 
-final class LandingHandler
+class LandingHandler
 {
     #[RoutingHandler(route: 'landing')]
     public function handle(Request $request, Content|Tag $element): Response

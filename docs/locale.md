@@ -60,7 +60,7 @@ YiiSsrRoutingMiddleware::class => [
 ],
 ```
 
-`YiiSsrRoutingMiddleware` accepts `?YiiLocaleManager $localeManager = null` — passing `null` disables the locale cycle (legacy mode).
+`YiiSsrRoutingMiddleware` accepts `?YiiLocaleManager $localeManager = null` — passing `null` disables the locale cycle.
 
 ## Requirements
 

@@ -194,13 +194,13 @@ PHP 8 attribute to mark classes or methods as route handlers.
 
 ```php
 #[RoutingHandler(route: 'page')]
-final class PageHandler implements RequestHandlerInterface { }
+class PageHandler implements RequestHandlerInterface { }
 ```
 
 ### Normal route (Laravel — method level)
 
 ```php
-final class PageHandler
+class PageHandler
 {
     #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response { }
@@ -211,10 +211,13 @@ final class PageHandler
 
 ```php
 #[RoutingHandler(route: 'error-404', errorCode: 404)]
-final class NotFoundHandler { }
+class NotFoundHandler implements RequestHandlerInterface { }
 
 #[RoutingHandler(route: 'error-5xx', errorCodesRange: [500, 599])]
-final class ServerErrorHandler { }
+class ServerErrorHandler
+{
+    public function __invoke(Throwable $exception, ServerRequestInterface $request): ResponseInterface { }
+}
 ```
 
 ## Handler modes
